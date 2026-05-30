@@ -138,3 +138,65 @@
 .culture-cat  { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); font-weight: 500; margin-bottom: 4px; }
 .culture-title { font-weight: 500; font-family: 'Cormorant Garamond', serif; font-size: 17px; margin-bottom: 6px; }
 .culture-desc  { font-size: 12px; color: var(--text2); line-height: 1.5; font-weight: 300; }
+
+
+/* ── Keyboard special keys ── */
+.kb-special-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.kb-key.kb-special { background: rgba(200,169,110,0.08); border-color: rgba(200,169,110,0.2); color: var(--amber); font-size: 16px; }
+.kb-key.kb-special:hover { background: rgba(200,169,110,0.15); border-color: var(--amber); }
+
+/* ── Auto-replace toggle button ── */
+.kb-autoreplace-btn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  transition: all 0.15s;
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.3px;
+}
+.kb-autoreplace-btn.active {
+  background: rgba(122,158,126,0.15);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+.kb-autoreplace-btn:hover { color: var(--text); border-color: var(--border2); }
+
+/* ── About page ── */
+.about-hero { padding: 48px 0 32px; text-align: center; }
+.about-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 11px; color: var(--text2); margin-bottom: 24px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+.about-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -1px; margin-bottom: 16px; }
+.about-hero h1 span { font-style: italic; font-weight: 400; }
+.about-sub { font-size: 16px; color: var(--text2); max-width: 520px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+
+.about-sections { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.about-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 32px; }
+.about-card.warning { border-color: rgba(160,96,96,0.2); }
+.about-card.personal { border-color: rgba(122,158,126,0.2); }
+.about-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.about-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+.about-card p { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; font-weight: 300; }
+.about-card p strong { color: var(--text); font-weight: 500; }
+
+.about-highlight { margin: 24px 0; padding: 20px 24px; background: rgba(255,255,255,0.02); border-radius: 6px; border-left: 3px solid var(--amber); }
+.tifi-quote { display: block; font-size: 22px; color: var(--text2); letter-spacing: 2px; margin-bottom: 6px; }
+.tifi-trans { display: block; font-size: 13px; color: var(--text3); font-style: italic; }
+
+.about-list { list-style: none; padding: 0; margin: 12px 0; }
+.about-list li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 14px; color: var(--text2); line-height: 1.7; font-weight: 300; }
+.about-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-weight: 500; }
+
+.challenge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+.challenge-item { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+.challenge-item strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 6px; font-weight: 500; }
+.challenge-item span { font-size: 12px; color: var(--text3); line-height: 1.6; font-weight: 300; }
+
+.about-cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+/* Light mode overrides for about */
+body.light .about-card.warning { border-color: rgba(160,96,96,0.15); }
+body.light .about-card.personal { border-color: rgba(122,158,126,0.15); }

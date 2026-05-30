@@ -28,6 +28,7 @@
       <button class="nav-link" onclick="showSection('converter')">Converter</button>
       <button class="nav-link" onclick="showSection('dictionary')">Dictionary</button>
       <button class="nav-link" onclick="showSection('culture')">Culture</button>
+      <button class="nav-link" onclick="showSection('about')">About</button>
     </div>
     <div class="nav-right">
       <button class="script-toggle" onclick="toggleScript()">
@@ -132,6 +133,7 @@
         <button class="kb-action" onclick="clearKb()">✕ Clear</button>
         <button class="kb-action" onclick="saveKbLocal()">💾 Save</button>
         <button class="kb-action" onclick="exportTxt()">⬇ TXT</button>
+        <button class="kb-autoreplace-btn active" id="kb-autoreplace-btn" onclick="toggleAutoReplace()">✓ Auto-replace ON</button>
       </div>
       <div class="text-area-wrap">
         <textarea class="main-textarea" id="kb-input" placeholder="Start typing in Latin Amazigh... (e.g. Amaziɣ, aɣrum, tifawt)" oninput="onKbInput()"></textarea>
@@ -245,6 +247,19 @@
     <div class="culture-grid" id="culture-grid"></div>
   </div>
 </div>
+
+
+  <!-- ABOUT -->
+  <div id="sec-about" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">About Tamazight</div>
+        <div class="section-sub">The language, the mission, and the challenges</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div id="about-content"></div>
+  </div>
 
 <div class="toast" id="toast"></div>
 
