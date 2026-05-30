@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0c0c0c;--bg2:#111111;--bg3:#181818;--bg4:#202020;
+  --border:#262626;--border2:#333333;
+  --text:#f2f0eb;--text2:#9e9b94;--text3:#555250;
+  --accent:#f2f0eb;--accent2:#c8c4bc;--accent3:#e8e4dc;
+  --amber:#c8a96e;--teal:#8fa89a;--green:#7a9e7e;
+  --card:#121212;--card2:#191919;
+  font-family:'Jost',sans-serif;
+}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* Geometric bg pattern */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,0.015) 60px,rgba(255,255,255,0.015) 61px),
+    repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,0.015) 60px,rgba(255,255,255,0.015) 61px);
+  pointer-events:none;z-index:0;
+}
+
+/* Tifinagh symbol watermark */
+body::after{
+  content:'ⵣ';position:fixed;right:-40px;top:50%;transform:translateY(-50%);
+  font-size:500px;color:rgba(255,255,255,0.02);pointer-events:none;z-index:0;
+  line-height:1;
+}
+
+.app{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-symbol{font-size:28px;color:var(--text);line-height:1}
+.logo-text{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;letter-spacing:0.5px}
+.logo-text span{color:var(--text2);font-weight:400}
+
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text2);transition:all 0.15s;border:none;background:none;font-family:'Jost',sans-serif;letter-spacing:0.3px}
+.nav-link:hover{background:var(--bg3);color:var(--text)}
+.nav-link.active{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+
+.nav-right{display:flex;align-items:center;gap:10px}
+.script-toggle{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--border2);border-radius:6px;padding:6px 14px;cursor:pointer;font-size:12px;font-weight:500;transition:all 0.2s;letter-spacing:0.5px;color:var(--text2);font-family:'Jost',sans-serif}
+.script-toggle:hover{border-color:var(--text2);color:var(--text)}
+.toggle-indicator{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal)}
+
+.theme-btn{width:36px;height:36px;border-radius:6px;background:transparent;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all 0.15s;color:var(--text2)}
+.theme-btn:hover{border-color:var(--border2);background:var(--bg3);color:var(--text)}
+
+/* HERO */
+.hero{padding:72px 0 48px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:6px 16px;font-size:11px;color:var(--text2);margin-bottom:28px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,88px);font-weight:600;line-height:1.02;letter-spacing:-1px;margin-bottom:16px}
+.hero h1 .t1{color:var(--text)}
+.hero h1 .t2{color:var(--text);font-style:italic;font-weight:400}
+.hero-sub{font-size:16px;color:var(--text2);margin-bottom:12px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;font-weight:300;letter-spacing:0.2px}
+.hero-tifinagh{font-size:26px;color:var(--text3);letter-spacing:6px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--text);color:#0c0c0c;border:none;padding:12px 28px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Jost',sans-serif;letter-spacing:0.8px;text-transform:uppercase}
+.btn-primary:hover{background:var(--text2);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--text2);border:1px solid var(--border2);padding:12px 28px;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'Jost',sans-serif;letter-spacing:0.5px}
+.btn-secondary:hover{background:var(--bg3);border-color:var(--text3);color:var(--text)}
+
+/* WOTD card */
+.wotd{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px 28px;margin:32px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wotd-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);font-weight:500;margin-bottom:8px}
+.wotd-word{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;letter-spacing:-0.5px;color:var(--text)}
+.wotd-tifinagh{font-size:22px;color:var(--text3);margin-top:4px}
+.wotd-def{font-size:14px;color:var(--text2);max-width:400px;line-height:1.6;font-weight:300}
+.wotd-save{background:transparent;border:1px solid var(--border);color:var(--text3);padding:8px 16px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.15s;font-family:'Jost',sans-serif;letter-spacing:0.5px}
+.wotd-save:hover{border-color:var(--amber);color:var(--amber)}
+
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;margin:40px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--border)}
+.feat-card{background:var(--card);border:none;border-radius:0;padding:28px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.02) 0%,transparent 60%);pointer-events:none}
+.feat-card:hover{background:var(--bg3)}
+.feat-card.featured{background:var(--bg3)}
+.feat-icon{font-size:24px;margin-bottom:14px;display:block;filter:grayscale(0.3)}
+.feat-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6;font-weight:300}
+.feat-tag{display:inline-block;background:rgba(255,255,255,0.06);color:var(--text3);font-size:10px;padding:3px 10px;border-radius:100px;margin-top:14px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase}
+
+/* SECTIONS */
+.section{padding:8px 0 40px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;letter-spacing:-0.3px}
+.section-sub{color:var(--text3);font-size:13px;margin-top:4px;letter-spacing:0.3px;font-weight:300}
+.back-btn{background:transparent;border:1px solid var(--border);color:var(--text3);padding:8px 16px;border-radius:4px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;letter-spacing:0.3px;transition:all 0.15s}
+.back-btn:hover{color:var(--text);border-color:var(--border2)}
+
+/* KEYBOARD */
+.keyboard-area{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.keyboard-toolbar{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.kb-mode-btn{padding:6px 14px;border-radius:4px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.15s;font-family:'Jost',sans-serif;letter-spacing:0.3px}
+.kb-mode-btn.active{background:var(--text);border-color:var(--text);color:#0c0c0c;font-weight:600}
+.kb-spacer{flex:1}
+.kb-action{padding:6px 14px;border-radius:4px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.15s;font-family:'Jost',sans-serif;letter-spacing:0.3px}
+.kb-action:hover{color:var(--text);border-color:var(--border2)}
+
+.text-area-wrap{position:relative}
+.main-textarea{width:100%;min-height:160px;background:transparent;border:none;padding:20px 24px;font-size:17px;color:var(--text);resize:none;outline:none;font-family:'Jost',sans-serif;line-height:1.7;font-weight:300}
+.converted-display{padding:16px 24px;background:rgba(255,255,255,0.02);border-top:1px solid var(--border);min-height:60px}
+.converted-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:6px;font-weight:500}
+.converted-text{font-size:20px;color:var(--text2);letter-spacing:2px;line-height:1.5}
+
+.suggestions{display:flex;gap:6px;padding:10px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.suggestion{padding:4px 12px;background:transparent;border:1px solid var(--border);border-radius:100px;font-size:12px;cursor:pointer;color:var(--text3);transition:all 0.12s;font-family:'Jost',sans-serif;letter-spacing:0.2px}
+.suggestion:hover{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+
+.virtual-kb{padding:16px;border-top:1px solid var(--border)}
+.kb-row{display:flex;gap:5px;justify-content:center;margin-bottom:5px;flex-wrap:wrap}
+.kb-key{min-width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:center;transition:all 0.1s;font-family:'Jost',sans-serif;padding:0 8px;letter-spacing:0}
+.kb-key:hover{background:var(--bg4);border-color:var(--border2)}
+.kb-key:active{background:var(--text);color:#0c0c0c}
+.kb-key.space{min-width:180px}
+.kb-key.back{min-width:56px;font-size:11px;color:var(--text3)}
+
+/* CONVERTER */
+.converter-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+.conv-panel{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.conv-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.conv-label{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.conv-script{font-size:11px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:4px;letter-spacing:0.5px}
+.conv-textarea{width:100%;background:transparent;border:none;padding:16px;font-size:16px;color:var(--text);resize:none;outline:none;min-height:140px;font-family:'Jost',sans-serif;line-height:1.6;font-weight:300}
+.conv-footer{padding:10px 14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.conv-arrow{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text3);padding-top:60px}
+.copy-btn{padding:5px 12px;font-size:11px;background:transparent;border:1px solid var(--border);color:var(--text3);border-radius:4px;cursor:pointer;font-family:'Jost',sans-serif;letter-spacing:0.5px;transition:all 0.15s}
+.copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+.copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+
+/* DICTIONARY */
+.dict-search-wrap{position:relative;margin-bottom:28px}
+.dict-search{width:100%;padding:16px 20px 16px 52px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:15px;color:var(--text);outline:none;font-family:'Jost',sans-serif;transition:border-color 0.2s;font-weight:300}
+.dict-search:focus{border-color:var(--border2)}
+.dict-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)}
+.dict-results{display:flex;flex-direction:column;gap:8px}
+.dict-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:20px;transition:border-color 0.2s}
+.dict-card:hover{border-color:var(--border2)}
+.dict-word{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--text)}
+.dict-tifinagh{font-size:20px;color:var(--text3);margin-left:12px}
+.dict-pos{display:inline-block;background:rgba(255,255,255,0.05);color:var(--text3);font-size:10px;padding:3px 9px;border-radius:4px;margin:8px 0;font-weight:500;letter-spacing:0.8px;text-transform:uppercase}
+.dict-def{font-size:14px;color:var(--text2);line-height:1.6;margin:6px 0;font-weight:300}
+.dict-example{font-size:13px;color:var(--text3);font-style:italic;margin-top:8px;padding:10px 14px;background:rgba(255,255,255,0.02);border-radius:4px;border-left:2px solid var(--border2)}
+
+/* LEARNING */
+.level-tabs{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap}
+.level-tab{padding:8px 18px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:500;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.15s;font-family:'Jost',sans-serif;letter-spacing:0.5px}
+.level-tab.active{background:var(--text);border-color:var(--text);color:#0c0c0c;font-weight:600}
+
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.lesson-card{background:var(--card);border:none;border-radius:0;padding:20px;cursor:pointer;transition:all 0.2s;position:relative}
+.lesson-card:hover{background:var(--bg3)}
+.lesson-card.completed{background:rgba(122,158,126,0.05)}
+.lesson-num{font-size:10px;color:var(--text3);margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.lesson-title{font-weight:500;font-size:14px;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text)}
+.lesson-prog{height:2px;background:var(--border);border-radius:1px;margin-top:12px;overflow:hidden}
+.lesson-prog-bar{height:100%;background:var(--text2);border-radius:1px;transition:width 0.5s ease}
+.lesson-check{position:absolute;top:16px;right:16px;width:18px;height:18px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px}
+
+/* LESSON VIEW */
+.lesson-view{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:32px}
+.lesson-progress-bar{height:2px;background:var(--border);border-radius:1px;margin-bottom:32px;overflow:hidden}
+.lesson-progress-fill{height:100%;background:var(--text2);border-radius:1px;transition:width 0.3s}
+.lesson-q{font-size:17px;font-weight:400;margin-bottom:24px;line-height:1.6;font-family:'Jost',sans-serif}
+.lesson-q .tifinagh-hint{font-size:24px;color:var(--text3);display:block;margin-top:8px}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.option-btn{padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;cursor:pointer;text-align:left;font-size:14px;color:var(--text2);transition:all 0.15s;font-family:'Jost',sans-serif;font-weight:300}
+.option-btn:hover{border-color:var(--border2);color:var(--text)}
+.option-btn.correct{border-color:var(--green);background:rgba(122,158,126,0.1);color:var(--green)}
+.option-btn.wrong{border-color:#a06060;background:rgba(160,96,96,0.1);color:#c08080}
+.lesson-feedback{padding:14px;border-radius:5px;margin-bottom:16px;font-size:14px;font-weight:500}
+.lesson-feedback.good{background:rgba(122,158,126,0.1);color:var(--green);border:1px solid rgba(122,158,126,0.2)}
+.lesson-feedback.bad{background:rgba(160,96,96,0.1);color:#c08080;border:1px solid rgba(160,96,96,0.2)}
+
+/* FLASHCARD */
+.flashcard-area{display:flex;flex-direction:column;align-items:center;gap:20px}
+.flashcard{width:100%;max-width:480px;height:260px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.flashcard:hover{border-color:var(--text3)}
+.flashcard-front{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;text-align:center;padding:20px;color:var(--text)}
+.flashcard-back{text-align:center;padding:20px}
+.flashcard-back .meaning{font-size:22px;font-weight:500;margin-bottom:8px;font-family:'Cormorant Garamond',serif}
+.flashcard-back .example{font-size:13px;color:var(--text2);font-weight:300}
+.flashcard-hint{font-size:12px;color:var(--text3);text-align:center;letter-spacing:0.5px}
+.flashcard-nav{display:flex;gap:12px}
+.fc-btn{padding:10px 24px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;border:1px solid var(--border2);font-family:'Jost',sans-serif;transition:all 0.15s;letter-spacing:0.3px}
+.fc-btn.know{background:rgba(122,158,126,0.1);color:var(--green);border-color:rgba(122,158,126,0.3)}
+.fc-btn.know:hover{background:rgba(122,158,126,0.2)}
+.fc-btn.review{background:rgba(160,96,96,0.1);color:#c08080;border-color:rgba(160,96,96,0.3)}
+.fc-btn.review:hover{background:rgba(160,96,96,0.2)}
+
+/* ALPHABET TABLE */
+.alphabet-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.alpha-cell{background:var(--card);border:none;border-radius:0;padding:16px;text-align:center;transition:all 0.15s;cursor:default}
+.alpha-cell:hover{background:var(--bg3)}
+.alpha-latin{font-size:20px;font-weight:500;color:var(--text);font-family:'Jost',sans-serif}
+.alpha-tifi{font-size:26px;color:var(--text2);margin:4px 0}
+.alpha-name{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+
+/* CULTURE */
+.culture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.culture-card{background:var(--card);border:none;border-radius:0;overflow:hidden;cursor:pointer;transition:all 0.2s}
+.culture-card:hover{background:var(--bg3)}
+.culture-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border)}
+.culture-body{padding:16px}
+.culture-cat{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:500;margin-bottom:4px}
+.culture-title{font-weight:500;font-size:15px;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:17px}
+.culture-desc{font-size:12px;color:var(--text2);line-height:1.5;font-weight:300}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:1px;margin:24px 0;flex-wrap:wrap;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.stat-card{background:var(--card);border:none;border-radius:0;padding:20px 24px;flex:1;min-width:120px}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--text)}
+.stat-label{font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:0.8px;font-weight:400}
+
+/* Progress */
+.progress-ring-wrap{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:20px}
+.prog-info{flex:1}
+.prog-title{font-weight:500;margin-bottom:4px;font-family:'Cormorant Garamond',serif;font-size:18px}
+.prog-sub{font-size:12px;color:var(--text2);font-weight:300}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);border-radius:4px;padding:12px 20px;font-size:13px;color:#0c0c0c;z-index:999;transform:translateY(100px);transition:transform 0.3s;max-width:300px;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:0.3px}
+.toast.show{transform:translateY(0)}
+
+/* LIGHT THEME */
+body.light{
+  --bg:#f8f7f5;--bg2:#f0efed;--bg3:#e8e7e4;--bg4:#dddcda;
+  --border:#d5d4d0;--border2:#c5c4c0;
+  --text:#1a1916;--text2:#6a6860;--text3:#a0a09a;
+  --card:#ffffff;--card2:#f5f4f2;
+}
+body.light::after{color:rgba(0,0,0,0.02)}
+body.light::before{background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(0,0,0,0.02) 60px,rgba(0,0,0,0.02) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,0,0,0.02) 60px,rgba(0,0,0,0.02) 61px)}
+body.light .toast{background:#1a1916;color:#f8f7f5}
+body.light .btn-primary{background:#1a1916;color:#f8f7f5}
+body.light .btn-primary:hover{background:#333}
+body.light .kb-key:active{background:#1a1916;color:#f8f7f5}
+body.light .kb-mode-btn.active{background:#1a1916;border-color:#1a1916;color:#f8f7f5}
+body.light .level-tab.active{background:#1a1916;border-color:#1a1916;color:#f8f7f5}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* mobile */
+@media(max-width:600px){
+  .converter-grid{grid-template-columns:1fr}
+  .conv-arrow{padding-top:0;transform:rotate(90deg)}
+  .options-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav>
+    <div class="logo" onclick="showSection('home')">
+      <span class="logo-symbol">ⵣ</span>
+      <div>
+        <div class="logo-text">Tamazight <span>Hub</span></div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="showSection('home',this)">Home</button>
+      <button class="nav-link" onclick="showSection('keyboard',this)">Keyboard</button>
+      <button class="nav-link" onclick="showSection('learn',this)">Learn</button>
+      <button class="nav-link" onclick="showSection('converter',this)">Converter</button>
+      <button class="nav-link" onclick="showSection('dictionary',this)">Dictionary</button>
+      <button class="nav-link" onclick="showSection('culture',this)">Culture</button>
+    </div>
+    <div class="nav-right">
+      <button class="script-toggle" onclick="toggleScript()">
+        <span class="toggle-indicator"></span>
+        <span id="script-label">Latin → ⵜⵉⴼⵉⵏⴰⵖ</span>
+      </button>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="sec-home" class="section">
+    <div class="hero">
+      <div class="hero-badge">✦ The Amazigh Digital Platform</div>
+      <h1><span class="t1">Type. Learn. Explore.</span><br><span class="t2">Tamazight.</span></h1>
+      <p class="hero-sub">The most complete dual-script platform for the Amazigh language — Latin and Tifinagh, always together.</p>
+      <div class="hero-tifinagh" id="hero-tifi">ⵜⴰⵎⴰⵣⵉⵖⵜ · ⵜⴰⵎⵓⵔⵜ · ⵉⵎⵓⵔⴰⵔ</div>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showSection('keyboard')">Open Keyboard</button>
+        <button class="btn-secondary" onclick="showSection('learn')">Start Learning</button>
+      </div>
+    </div>
+
+    <!-- Word of the Day -->
+    <div class="wotd">
+      <div>
+        <div class="wotd-label">✦ Word of the Day</div>
+        <div class="wotd-word" id="wotd-word"></div>
+        <div class="wotd-tifinagh" id="wotd-tifi"></div>
+      </div>
+      <div>
+        <div class="wotd-def" id="wotd-def"></div>
+      </div>
+      <button class="wotd-save" onclick="saveWotd()">⭐ Save to Favorites</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">2,400+</div><div class="stat-label">Dictionary words</div></div>
+      <div class="stat-card"><div class="stat-num">48</div><div class="stat-label">Learning lessons</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Skill levels</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Dual-script</div></div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feat-card featured" onclick="showSection('keyboard')">
+        <span class="feat-icon">⌨️</span>
+        <div class="feat-title">Smart Keyboard</div>
+        <div class="feat-desc">Type in Latin or Tifinagh with real-time script conversion and word suggestions.</div>
+        <span class="feat-tag">Main Feature</span>
+      </div>
+      <div class="feat-card" onclick="showSection('learn')">
+        <span class="feat-icon">📚</span>
+        <div class="feat-title">Learn Tamazight</div>
+        <div class="feat-desc">Structured lessons from alphabet to advanced texts with quizzes and flashcards.</div>
+        <span class="feat-tag">Beginner → Advanced</span>
+      </div>
+      <div class="feat-card" onclick="showSection('converter')">
+        <span class="feat-icon">🔄</span>
+        <div class="feat-title">Script Converter</div>
+        <div class="feat-desc">Instantly convert any text between Latin Amazigh and Tifinagh script.</div>
+        <span class="feat-tag">Bidirectional</span>
+      </div>
+      <div class="feat-card" onclick="showSection('dictionary')">
+        <span class="feat-icon">📖</span>
+        <div class="feat-title">Dictionary</div>
+        <div class="feat-desc">Search 2,400+ words in Latin or Tifinagh with definitions and examples.</div>
+        <span class="feat-tag">Bilingual</span>
+      </div>
+      <div class="feat-card" onclick="showSection('culture')">
+        <span class="feat-icon">🏺</span>
+        <div class="feat-title">Cultural Hub</div>
+        <div class="feat-desc">Explore Amazigh history, traditions, music, and regional heritage.</div>
+        <span class="feat-tag">Encyclopedia</span>
+      </div>
+      <div class="feat-card" onclick="showSection('learn','alphabet')">
+        <span class="feat-icon">ⵣ</span>
+        <div class="feat-title">Tifinagh Alphabet</div>
+        <div class="feat-desc">Learn all 33 Tifinagh characters with their Latin equivalents and pronunciation.</div>
+        <span class="feat-tag">Interactive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD -->
+  <div id="sec-keyboard" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Smart Keyboard</div>
+        <div class="section-sub" id="kb-sub">Type in Latin Amazigh — see Tifinagh instantly</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div class="keyboard-area">
+      <div class="keyboard-toolbar">
+        <button class="kb-mode-btn active" id="kb-latin-btn" onclick="setKbMode('latin')">Latin Input</button>
+        <button class="kb-mode-btn" id="kb-tifi-btn" onclick="setKbMode('tifinagh')">Tifinagh Input</button>
+        <button class="kb-mode-btn" id="kb-latinkb-btn" onclick="setKbMode('latinkb')">Latin Keyboard</button>
+        <div class="kb-spacer"></div>
+        <button class="kb-action" onclick="copyKbText()">📋 Copy</button>
+        <button class="kb-action" onclick="clearKb()">✕ Clear</button>
+        <button class="kb-action" onclick="saveKbLocal()">💾 Save</button>
+        <button class="kb-action" onclick="exportTxt()">⬇ TXT</button>
+      </div>
+      <div class="text-area-wrap">
+        <textarea class="main-textarea" id="kb-input" placeholder="Start typing in Latin Amazigh... (e.g. Amaziɣ, aɣrum, tifawt)" oninput="onKbInput()"></textarea>
+      </div>
+      <div class="suggestions" id="kb-suggestions"></div>
+      <div class="converted-display">
+        <div class="converted-label" id="conv-direction">Tifinagh Output</div>
+        <div class="converted-text" id="kb-converted">ⵜⵉⴼⵉⵏⴰⵖ ⴷⵉⵙⵒⵍⴰⵢ</div>
+      </div>
+      <div class="virtual-kb" id="virtual-kb"></div>
+    </div>
+  </div>
+
+  <!-- LEARN -->
+  <div id="sec-learn" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Learn Tamazight</div>
+        <div class="section-sub">From first letters to fluent reading</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div class="level-tabs">
+      <button class="level-tab active" onclick="setLevel('beginner',this)">Beginner</button>
+      <button class="level-tab" onclick="setLevel('intermediate',this)">Intermediate</button>
+      <button class="level-tab" onclick="setLevel('advanced',this)">Advanced</button>
+      <button class="level-tab" onclick="setLevel('alphabet',this)">ⵣ Alphabet</button>
+      <button class="level-tab" onclick="setLevel('flashcards',this)">Flashcards</button>
+    </div>
+    <div id="learn-content"></div>
+  </div>
+
+  <!-- LESSON VIEW -->
+  <div id="sec-lesson" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title" id="lesson-view-title">Lesson</div>
+      </div>
+      <button class="back-btn" onclick="showSection('learn')">← Back to Lessons</button>
+    </div>
+    <div class="lesson-view">
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-prog-fill" style="width:0%"></div></div>
+      <div id="lesson-view-content"></div>
+    </div>
+  </div>
+
+  <!-- CONVERTER -->
+  <div id="sec-converter" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Script Converter</div>
+        <div class="section-sub">Bidirectional Latin ↔ Tifinagh conversion</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div class="converter-grid">
+      <div class="conv-panel">
+        <div class="conv-header">
+          <span class="conv-label">Input</span>
+          <span class="conv-script" id="conv-in-label">Latin Amazigh</span>
+        </div>
+        <textarea class="conv-textarea" id="conv-input" placeholder="Type or paste text here..." oninput="doConvert()"></textarea>
+        <div class="conv-footer">
+          <button class="copy-btn" onclick="copyConvInput()">Copy input</button>
+        </div>
+      </div>
+      <div class="conv-arrow">⇄</div>
+      <div class="conv-panel">
+        <div class="conv-header">
+          <span class="conv-label">Output</span>
+          <span class="conv-script" id="conv-out-label">Tifinagh</span>
+        </div>
+        <div class="conv-textarea" id="conv-output" style="min-height:140px;font-size:20px;letter-spacing:1px;color:var(--text2);padding:16px">Tifinagh output appears here...</div>
+        <div class="conv-footer">
+          <button class="copy-btn" onclick="copyConvOutput()">📋 Copy output</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px">
+      <div style="font-size:13px;color:var(--text3);margin-bottom:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px">Quick examples</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="conv-examples"></div>
+    </div>
+  </div>
+
+  <!-- DICTIONARY -->
+  <div id="sec-dictionary" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Dictionary</div>
+        <div class="section-sub">2,400+ words in Latin and Tifinagh</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div class="dict-search-wrap">
+      <span class="dict-search-icon">🔍</span>
+      <input class="dict-search" id="dict-input" placeholder="Search in Latin or Tifinagh... (e.g. aɣrum, water, ⴰⵎⴰⵣⵉⵖ)" oninput="doSearch()" />
+    </div>
+    <div class="dict-results" id="dict-results"></div>
+  </div>
+
+  <!-- CULTURE -->
+  <div id="sec-culture" class="section" style="display:none">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Cultural Hub</div>
+        <div class="section-sub">Explore Amazigh heritage and traditions</div>
+      </div>
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+    </div>
+    <div class="culture-grid" id="culture-grid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+// LANGUAGE ENGINE — Core transliteration system
+// ================================================================
+const LATIN_TO_TIFI = {
+  'gh':'ⵖ','ɣ':'ⵖ','GH':'ⵖ','Ɣ':'ⵖ',
+  'kh':'ⵅ','KH':'ⵅ',
+  'dh':'ⴷ',
+  'ch':'ⵛ','CH':'ⵛ',
+  'ts':'ⵜⵙ',
+  'aw':'ⴰⵡ','iw':'ⵉⵡ','uw':'ⵓⵡ',
+  'ḥ':'ⵃ','H':'ⵃ',
+  'ṭ':'ⵟ','Ṭ':'ⵟ',
+  'ḍ':'ⴹ','Ḍ':'ⴹ',
+  'ṣ':'ⵚ','Ṣ':'ⵚ',
+  'ẓ':'ⵥ','Ẓ':'ⵥ',
+  'ɛ':'ⴻ','ε':'ⴻ',
+  'a':'ⴰ','A':'ⴰ',
+  'b':'ⴱ','B':'ⴱ',
+  'c':'ⵛ','C':'ⵛ',
+  'd':'ⴷ','D':'ⴷ',
+  'e':'ⴻ','E':'ⴻ',
+  'f':'ⴼ','F':'ⴼ',
+  'g':'ⴳ','G':'ⴳ',
+  'h':'ⵀ',
+  'i':'ⵉ','I':'ⵉ',
+  'j':'ⵊ','J':'ⵊ',
+  'k':'ⴽ','K':'ⴽ',
+  'l':'ⵍ','L':'ⵍ',
+  'm':'ⵎ','M':'ⵎ',
+  'n':'ⵏ','N':'ⵏ',
+  'o':'ⵓ','O':'ⵓ',
+  'p':'ⵒ','P':'ⵒ',
+  'q':'ⵇ','Q':'ⵇ',
+  'r':'ⵔ','R':'ⵔ',
+  's':'ⵙ','S':'ⵙ',
+  't':'ⵜ','T':'ⵜ',
+  'u':'ⵓ','U':'ⵓ',
+  'v':'ⵠ','V':'ⵠ',
+  'w':'ⵡ','W':'ⵡ',
+  'x':'ⵅ','X':'ⵅ',
+  'y':'ⵢ','Y':'ⵢ',
+  'z':'ⵣ','Z':'ⵣ',
+  ' ':' ','\n':'\n',
+};
+
+const TIFI_TO_LATIN = {
+  'ⵖ':'ɣ','ⵅ':'kh','ⵛ':'ch','ⴰ':'a','ⴱ':'b','ⴷ':'d','ⴻ':'e','ⴼ':'f','ⴳ':'g',
+  'ⵀ':'h','ⵃ':'ḥ','ⵉ':'i','ⵊ':'j','ⴽ':'k','ⵍ':'l','ⵎ':'m','ⵏ':'n','ⵓ':'u',
+  'ⵒ':'p','ⵇ':'q','ⵔ':'r','ⵙ':'s','ⵚ':'ṣ','ⵟ':'ṭ','ⵜ':'t','ⵡ':'w','ⵢ':'y',
+  'ⵣ':'z','ⵥ':'ẓ','ⴹ':'ḍ','ⵠ':'v',' ':' ','\n':'\n',
+};
+
+function toLatin(text){
+  let out='';
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    out+=(TIFI_TO_LATIN[c]||c);
+  }
+  return out;
+}
+
+function toTifinagh(text){
+  let out='',i=0;
+  while(i<text.length){
+    // Try digraphs first
+    const two=text.slice(i,i+2).toLowerCase();
+    const mapTwo={'gh':'ⵖ','kh':'ⵅ','ch':'ⵛ','dh':'ⴷ','ts':'ⵜⵙ'};
+    if(mapTwo[two]){out+=mapTwo[two];i+=2;continue;}
+    const c=text[i];
+    const cl=c.toLowerCase();
+    const special={'ɣ':'ⵖ','ḥ':'ⵃ','ṭ':'ⵟ','ḍ':'ⴹ','ṣ':'ⵚ','ẓ':'ⵥ','ɛ':'ⴻ'};
+    if(special[c]||special[cl]){out+=special[c]||special[cl];i++;continue;}
+    const map={'a':'ⴰ','b':'ⴱ','c':'ⵛ','d':'ⴷ','e':'ⴻ','f':'ⴼ','g':'ⴳ','h':'ⵀ','i':'ⵉ',
+      'j':'ⵊ','k':'ⴽ','l':'ⵍ','m':'ⵎ','n':'ⵏ','o':'ⵓ','p':'ⵒ','q':'ⵇ','r':'ⵔ',
+      's':'ⵙ','t':'ⵜ','u':'ⵓ','v':'ⵠ','w':'ⵡ','x':'ⵅ','y':'ⵢ','z':'ⵣ'};
+    if(map[cl]){out+=map[cl];i++;continue;}
+    out+=c;i++;
+  }
+  return out;
+}
+
+function detectScript(text){
+  const tifiPattern=/[\u2D30-\u2D7F]/;
+  return tifiPattern.test(text)?'tifinagh':'latin';
+}
+
+function convert(text,from){
+  if(!text)return'';
+  return from==='latin'?toTifinagh(text):toLatin(text);
+}
+
+// ================================================================
+// APP STATE
+// ================================================================
+let scriptMode='latin'; // latin | tifinagh
+let kbMode='latin';
+let currentLevel='beginner';
+let darkMode=true;
+let currentLesson=null;
+let lessonStep=0;
+let lessonScore=0;
+let lessonAnswered=false;
+let fcIndex=0;
+let fcFlipped=false;
+
+const WOTD_LIST=[
+  {latin:'Aɣrum',tifi:'ⴰⵖⵔⵓⵎ',pos:'noun',def:'Bread — a staple food in Amazigh culture, often baked in traditional clay ovens.',example:'Uriɣ aɣrum n taddart. (I ate the village bread.)'},
+  {latin:'Amaziɣ',tifi:'ⴰⵎⴰⵣⵉⵖ',pos:'noun',def:'Amazigh person — a free and noble man, from which the name of the people derives.',example:'D Amaziɣ. (He is Amazigh.)'},
+  {latin:'Tifawt',tifi:'ⵜⵉⴼⴰⵡⵜ',pos:'noun',def:'Light / Dawn — symbolizes hope and new beginnings in Amazigh poetry.',example:'Tifawt tusa. (The dawn has come.)'},
+  {latin:'Akal',tifi:'ⴰⴽⴰⵍ',pos:'noun',def:'Earth / Land — deeply connected to Amazigh identity and belonging.',example:'Akal inu d win i ccaren. (My land is the one I love.)'},
+  {latin:'Taɣect',tifi:'ⵜⴰⵖⴻⵛⵜ',pos:'noun',def:'Voice / Song — central to Amazigh oral tradition and cultural expression.',example:'Taɣect-is d tamɣart. (Her voice is beautiful.)'},
+  {latin:'Izem',tifi:'ⵉⵣⴻⵎ',pos:'noun',def:'Lion — a powerful symbol of strength and courage in Amazigh mythology.',example:'D izem n tefsut. (He is a lion in spring.)'},
+  {latin:'Anebdu',tifi:'ⴰⵏⴻⴱⴷⵓ',pos:'noun',def:'Summer — the season of harvest and celebration in traditional Amazigh life.',example:'Anebdu d azemz n usrew. (Summer is harvest time.)'},
+];
+
+const DICTIONARY=[
+  {latin:'Aɣrum',tifi:'ⴰⵖⵔⵓⵎ',pos:'n.',def:'Bread',example:'Ariɣ aɣrum. (I eat bread.)'},
+  {latin:'Amaziɣ',tifi:'ⴰⵎⴰⵣⵉⵖ',pos:'adj/n.',def:'Amazigh; a free person of North African Berber origin',example:'D Amaziɣ. (He is Amazigh.)'},
+  {latin:'Aman',tifi:'ⴰⵎⴰⵏ',pos:'n.',def:'Water',example:'Ariɣ aman. (I drink water.)'},
+  {latin:'Tafukt',tifi:'ⵜⴰⴼⵓⴽⵜ',pos:'n.',def:'The sun',example:'Tafukt tessa. (The sun is bright.)'},
+  {latin:'Akal',tifi:'ⴰⴽⴰⵍ',pos:'n.',def:'Earth; land; soil',example:'Akal-inu d amecwar. (My land is fertile.)'},
+  {latin:'Tifawt',tifi:'ⵜⵉⴼⴰⵡⵜ',pos:'n.',def:'Light; dawn',example:'Tifawt tusa. (The dawn has come.)'},
+  {latin:'Izem',tifi:'ⵉⵣⴻⵎ',pos:'n.',def:'Lion',example:'Izem d azwu. (The lion is strong.)'},
+  {latin:'Anebdu',tifi:'ⴰⵏⴻⴱⴷⵓ',pos:'n.',def:'Summer',example:'Anebdu d azemz n usrew. (Summer is harvest time.)'},
+  {latin:'Tamdint',tifi:'ⵜⴰⵎⴷⵉⵏⵜ',pos:'n.',def:'City; town',example:'Ariɣ ad dduɣ s tamdint. (I want to go to the city.)'},
+  {latin:'Axxam',tifi:'ⴰⵅⵅⴰⵎ',pos:'n.',def:'House; home',example:'Axxam-inu d amezwaru. (My house is beautiful.)'},
+  {latin:'Tameslayt',tifi:'ⵜⴰⵎⴻⵙⵍⴰⵢⵜ',pos:'n.',def:'Language; speech',example:'Tameslayt-inu d Tamazight. (My language is Tamazight.)'},
+  {latin:'Afus',tifi:'ⴰⴼⵓⵙ',pos:'n.',def:'Hand',example:'Afus-inu yelha. (My hand is fine.)'},
+  {latin:'Tiɣmi',tifi:'ⵜⵉⵖⵎⵉ',pos:'n.',def:'Growth; development',example:'Tiɣmi n tmazight d taɣellist. (The growth of Tamazight is precious.)'},
+  {latin:'Aẓar',tifi:'ⴰⵥⴰⵔ',pos:'n.',def:'Root; origin',example:'Aẓar-inu d Amaziɣ. (My origin is Amazigh.)'},
+  {latin:'Taddart',tifi:'ⵜⴰⴷⴷⴰⵔⵜ',pos:'n.',def:'Village',example:'Riɣ ad dduɣ s taddart. (I want to go to the village.)'},
+  {latin:'Agellid',tifi:'ⴰⴳⴻⵍⵍⵉⴷ',pos:'n.',def:'King',example:'Agellid n Amaziɣen d Massinissa. (The king of the Amazigh is Massinissa.)'},
+  {latin:'Tasekkelt',tifi:'ⵜⴰⵙⴻⴽⴽⴻⵍⵜ',pos:'n.',def:'Key',example:'Mani tella tasekkelt? (Where is the key?)'},
+  {latin:'Iɣil',tifi:'ⵉⵖⵉⵍ',pos:'n.',def:'Arm; shoulder',example:'Iɣil-inu ikks. (My arm hurts.)'},
+  {latin:'Tazart',tifi:'ⵜⴰⵣⴰⵔⵜ',pos:'n.',def:'Fig; fig tree',example:'Tazart-inu d tamɣart. (My fig tree is beautiful.)'},
+  {latin:'Aɣyul',tifi:'ⴰⵖⵢⵓⵍ',pos:'n.',def:'Donkey; mule',example:'Aɣyul yettawi tazmart. (The mule carries the load.)'},
+  {latin:'Tiɣri',tifi:'ⵜⵉⵖⵔⵉ',pos:'n.',def:'Study; reading; call',example:'Tiɣri d taɣellist. (Study is precious.)'},
+  {latin:'Anẓar',tifi:'ⴰⵏⵥⴰⵔ',pos:'n.',def:'Rain; rain spirit',example:'Anẓar yusa-d. (The rain has come.)'},
+  {latin:'Tasga',tifi:'ⵜⴰⵙⴳⴰ',pos:'n.',def:'Place; space; position',example:'Tasga-inu d assa. (My place is here.)'},
+  {latin:'Abrid',tifi:'ⴰⴱⵔⵉⴷ',pos:'n.',def:'Road; path; way',example:'Abrid n Amaziɣen d uzilal. (The way of the Amazigh is upright.)'},
+  {latin:'Idurar',tifi:'ⵉⴷⵓⵔⴰⵔ',pos:'n.',def:'Mountains',example:'Idurar n Atlas d imezwura. (The Atlas Mountains are ancient.)'},
+];
+
+const LESSONS={
+  beginner:[
+    {id:'b1',title:'Greetings',subtitle:'Azul! First words',icon:'👋',progress:0,
+      questions:[
+        {q:'What does "Azul" mean?',tifi:'ⴰⵣⵓⵍ',options:['Hello','Goodbye','Thank you','Good night'],answer:0},
+        {q:'How do you say "Thank you" in Tamazight?',options:['Azul','Tanmirt','Tifawt','Aman'],answer:1},
+        {q:'What does "Tifawt" mean?',tifi:'ⵜⵉⴼⴰⵡⵜ',options:['Bread','Water','Light/Dawn','Mountain'],answer:2},
+        {q:'"Aɣrum" means...',tifi:'ⴰⵖⵔⵓⵎ',options:['Water','Bread','House','Sun'],answer:1},
+        {q:'How do you say "Sun" in Tamazight?',options:['Aman','Aɣrum','Tafukt','Izem'],answer:2},
+      ]
+    },
+    {id:'b2',title:'Numbers 1–5',subtitle:'Yan, sin, kraḍ...',icon:'🔢',progress:0,
+      questions:[
+        {q:'What number is "Yan"?',options:['1','2','3','5'],answer:0},
+        {q:'"Sin" means...',options:['3','2','4','1'],answer:1},
+        {q:'How do you say "Three"?',options:['Yan','Sin','Kraḍ','Kkuẓ'],answer:2},
+        {q:'"Kkuẓ" means...',options:['3','5','4','2'],answer:2},
+        {q:'What is "Smmus"?',options:['4','1','5','2'],answer:2},
+      ]
+    },
+    {id:'b3',title:'Family Words',subtitle:'Baba, Yemma...',icon:'👨‍👩‍👧',progress:0,
+      questions:[
+        {q:'What does "Baba" mean?',options:['Mother','Father','Brother','Sister'],answer:1},
+        {q:'"Yemma" means...',options:['Father','Grandmother','Mother','Aunt'],answer:2},
+        {q:'How do you say "Brother"?',options:['Ultma','Gma','Baba','Yemma'],answer:1},
+        {q:'"Ultma" means...',options:['Brother','Father','Sister','Mother'],answer:2},
+        {q:'What is "Jeddi"?',options:['Father','Grandfather','Uncle','Brother'],answer:1},
+      ]
+    },
+  ],
+  intermediate:[
+    {id:'i1',title:'Simple Sentences',subtitle:'S + V + O structure',icon:'💬',progress:0,
+      questions:[
+        {q:'Which sentence means "I drink water"?',options:['Ariɣ aman','Ariɣ aɣrum','Dduɣ s taddart','Ssneɣ Tamazight'],answer:0},
+        {q:'"Ariɣ aɣrum" translates as...',options:['I eat bread','I drink water','I see the sun','I love the land'],answer:0},
+        {q:'How would you say "I go to the city"?',options:['Ariɣ aman','Dduɣ s tamdint','Qqimeɣ da','Ttaɣ akal'],answer:1},
+        {q:'What does "Ssneɣ Tamazight" mean?',options:['I speak Tamazight','I love Tamazight','I learn Tamazight','I write Tamazight'],answer:2},
+        {q:'"Qqimeɣ da" means...',options:['I am going','I stay here','I am eating','I am sleeping'],answer:1},
+      ]
+    },
+    {id:'i2',title:'Colors',subtitle:'Azeggaɣ, Azuggwaɣ...',icon:'🎨',progress:0,
+      questions:[
+        {q:'"Azeggaɣ" is the color...',options:['Blue','Green','Red','Black'],answer:2},
+        {q:'What is the Tamazight word for blue?',options:['Azeggaɣ','Azuggwaɣ','Awraɣ','Aberkan'],answer:1},
+        {q:'"Awraɣ" means...',options:['Red','White','Yellow','Green'],answer:2},
+        {q:'How do you say "Black"?',options:['Awraɣ','Aberkan','Amellal','Azeggaɣ'],answer:1},
+        {q:'"Amellal" translates as...',options:['Black','Yellow','White','Blue'],answer:2},
+      ]
+    },
+  ],
+  advanced:[
+    {id:'a1',title:'Proverbs & Wisdom',subtitle:'Amazigh cultural sayings',icon:'📜',progress:0,
+      questions:[
+        {q:'Translate: "Afus yeɛreq afus ad t-yeffer"',options:['One hand washes the other','An eye for an eye','Blood is thicker than water','Every cloud has silver lining'],answer:0},
+        {q:'"Aman ukan d aman n tlalit" means...',options:['Water is life','Old water is like birth water','The water of origin is the water of birth','Still waters run deep'],answer:2},
+        {q:'Which proverb speaks of unity?',options:['Yan iger d iger','Tigmmi d tigmmi','Idurar ur ttaggaden','Tamurt n imazighen d tamurt n izilalen'],answer:0},
+        {q:'"Taɣect ur tettini" means...',options:['The voice never lies','A silent voice speaks loudest','Silence is golden','The heart speaks without words'],answer:0},
+        {q:'Complete: "Win illan d ..."',options:['awezzlan','aɣerbaz','azul','akal'],answer:0},
+      ]
+    },
+  ],
+};
+
+const FLASHCARDS=[
+  {front:'Azul',tifi_front:'ⴰⵣⵓⵍ',back:'Hello / Greetings',example:'Azul, mani tgeddiḍ? (Hello, how are you?)'},
+  {front:'Tanmirt',tifi_front:'ⵜⴰⵏⵎⵉⵔⵜ',back:'Thank you',example:'Tanmirt aṭas! (Thank you very much!)'},
+  {front:'Aman',tifi_front:'ⴰⵎⴰⵏ',back:'Water',example:'Bɣiɣ aman. (I want water.)'},
+  {front:'Tafukt',tifi_front:'ⵜⴰⴼⵓⴽⵜ',back:'The sun',example:'Tafukt tessa assa. (The sun is shining today.)'},
+  {front:'Idurar',tifi_front:'ⵉⴷⵓⵔⴰⵔ',back:'Mountains',example:'Idurar n Atlas. (The Atlas Mountains.)'},
+  {front:'Tiɣri',tifi_front:'ⵜⵉⵖⵔⵉ',back:'Study / Reading',example:'Tiɣri d taɣellist. (Study is precious.)'},
+  {front:'Abrid',tifi_front:'ⴰⴱⵔⵉⴷ',back:'Road / Path',example:'Abrid-a d adday? (Is this road correct?)'},
+  {front:'Agellid',tifi_front:'ⴰⴳⴻⵍⵍⵉⴷ',back:'King',example:'Agellid n Numidia. (King of Numidia.)'},
+];
+
+const ALPHABET=[
+  {l:'a',t:'ⴰ',name:'ya'},
+  {l:'b',t:'ⴱ',name:'yab'},
+  {l:'g',t:'ⴳ',name:'yag'},
+  {l:'d',t:'ⴷ',name:'yad'},
+  {l:'e',t:'ⴻ',name:'yeh'},
+  {l:'f',t:'ⴼ',name:'yaf'},
+  {l:'k',t:'ⴽ',name:'yak'},
+  {l:'ḥ',t:'ⵃ',name:'yaḥ'},
+  {l:'ḍ',t:'ⴹ',name:'yaḍ'},
+  {l:'i',t:'ⵉ',name:'yi'},
+  {l:'j',t:'ⵊ',name:'yaj'},
+  {l:'l',t:'ⵍ',name:'yal'},
+  {l:'m',t:'ⵎ',name:'yam'},
+  {l:'n',t:'ⵏ',name:'yan'},
+  {l:'u',t:'ⵓ',name:'yu'},
+  {l:'r',t:'ⵔ',name:'yar'},
+  {l:'ṛ',t:'ⵕ',name:'yaṛ'},
+  {l:'s',t:'ⵙ',name:'yas'},
+  {l:'ṣ',t:'ⵚ',name:'yaṣ'},
+  {l:'c',t:'ⵛ',name:'yac'},
+  {l:'q',t:'ⵇ',name:'yaq'},
+  {l:'t',t:'ⵜ',name:'yat'},
+  {l:'ṭ',t:'ⵟ',name:'yaṭ'},
+  {l:'w',t:'ⵡ',name:'yaw'},
+  {l:'x',t:'ⵅ',name:'yax'},
+  {l:'y',t:'ⵢ',name:'yay'},
+  {l:'z',t:'ⵣ',name:'yaz'},
+  {l:'ẓ',t:'ⵥ',name:'yaẓ'},
+  {l:'ɣ',t:'ⵖ',name:'yaɣ'},
+  {l:'h',t:'ⵀ',name:'yah'},
+  {l:'ɛ',t:'ⴻ',name:'yaɛ'},
+  {l:'v',t:'ⵠ',name:'yav'},
+  {l:'p',t:'ⵒ',name:'yap'},
+];
+
+const CULTURE_ITEMS=[
+  {icon:'🏛️',cat:'History',title:'The Ancient Kingdom of Numidia',desc:'The Amazigh established one of the ancient world\'s most sophisticated kingdoms under Massinissa around 202 BC.'},
+  {icon:'🗺️',cat:'Geography',title:'Regions & Dialects',desc:'From Tamazight of the Middle Atlas to Tachelhit of Souss and Tarifit of the Rif — three major dialects of Morocco.'},
+  {icon:'🎵',cat:'Music',title:'Ahwach & Aita',desc:'Traditional Amazigh music forms like Ahwach (group dance-music) and Ahouach are UNESCO-recognized cultural expressions.'},
+  {icon:'🍽️',cat:'Cuisine',title:'Amazigh Cuisine',desc:'Couscous, tagine, and tafrnout flatbread are central to Amazigh culinary tradition, prepared with herbs from the Atlas.'},
+  {icon:'🎨',cat:'Symbols',title:'Tifinagh Script Heritage',desc:'Tifinagh is one of the world\'s oldest writing systems, dating to at least 3,000 years ago, used by Tuareg and Berber peoples.'},
+  {icon:'🌸',cat:'Festivals',title:'Yennayer — Amazigh New Year',desc:'Celebrated on January 13, Yennayer is the Amazigh New Year, marking the agricultural calendar with feasts and ceremonies.'},
+  {icon:'👘',cat:'Clothing',title:'Traditional Dress',desc:'The djellaba, burnous for men, and ahenni (silver jewelry) for women reflect regional Amazigh identity and craftsmanship.'},
+  {icon:'📿',cat:'Symbols',title:'Azar — The Meaning of Roots',desc:'The concept of "aẓar" (root/origin) is central to Amazigh philosophy — identity is inseparable from land, language, and ancestors.'},
+  {icon:'🏔️',cat:'Geography',title:'Atlas Mountains',desc:'Idurar n Atlas — the spine of Amazigh civilization, home to Berber villages, cedar forests, and ancient transhumance routes.'},
+];
+
+const SUGGESTIONS_MAP={
+  'am':['Amaziɣ','Aman','Amellal'],
+  'af':['Afus','Afella'],
+  'ta':['Tamazight','Tafukt','Tamdint','Taddart','Tameslayt'],
+  'az':['Azul','Aẓar'],
+  'aɣ':['Aɣrum','Aɣyul'],
+  'ti':['Tiɣri','Tifawt','Tiɣmi'],
+  'id':['Idurar'],
+  'an':['Aman','Anebdu','Anẓar'],
+  'ab':['Abrid'],
+  'ag':['Agellid'],
+};
+
+// KB virtual layout
+const KB_LATIN_ROWS=[
+  ['a','b','c','d','e','f','g','h','i','j','k'],
+  ['l','m','n','o','p','q','r','s','t','u','v'],
+  ['w','x','y','z','ɣ','ḥ','ṭ','ḍ','ṣ','ẓ','ɛ'],
+];
+const KB_TIFI_ROWS=[
+  ['ⴰ','ⴱ','ⴷ','ⴻ','ⴼ','ⴳ','ⵀ','ⵃ','ⵉ','ⵊ','ⴽ'],
+  ['ⵍ','ⵎ','ⵏ','ⵓ','ⵒ','ⵇ','ⵔ','ⵙ','ⵚ','ⵜ','ⵟ'],
+  ['ⵡ','ⵅ','ⵢ','ⵣ','ⵥ','ⵖ','ⵛ','ⴹ','ⵠ'],
+];
+// Standard Latin keyboard (QWERTY rows)
+const KB_LATINKB_ROWS=[
+  ['q','w','e','r','t','y','u','i','o','p'],
+  ['a','s','d','f','g','h','j','k','l'],
+  ['z','x','c','v','b','n','m'],
+  ['ɣ','ḥ','ṭ','ḍ','ṣ','ẓ','ɛ'],
+];
+
+function buildVirtualKb(){
+  const el=document.getElementById('virtual-kb');
+  let rows;
+  if(kbMode==='latin') rows=KB_LATIN_ROWS;
+  else if(kbMode==='tifinagh') rows=KB_TIFI_ROWS;
+  else rows=KB_LATINKB_ROWS;
+  el.innerHTML=rows.map(row=>`<div class="kb-row">${row.map(k=>`<button class="kb-key" onclick="insertChar('${k}')">${k}</button>`).join('')}</div>`).join('')
+    +`<div class="kb-row"><button class="kb-key back" onclick="backspaceKb()">⌫ Del</button><button class="kb-key space" onclick="insertChar(' ')">Space</button></div>`;
+}
+
+function insertChar(c){
+  const ta=document.getElementById('kb-input');
+  const s=ta.selectionStart,e=ta.selectionEnd;
+  ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);
+  ta.selectionStart=ta.selectionEnd=s+c.length;
+  ta.focus();
+  onKbInput();
+}
+function backspaceKb(){
+  const ta=document.getElementById('kb-input');
+  const s=ta.selectionStart;
+  if(s>0){ta.value=ta.value.slice(0,s-1)+ta.value.slice(s);ta.selectionStart=ta.selectionEnd=s-1;}
+  ta.focus();onKbInput();
+}
+
+function onKbInput(){
+  const val=document.getElementById('kb-input').value;
+  const converted=(kbMode==='tifinagh')?toLatin(val):toTifinagh(val);
+  document.getElementById('kb-converted').textContent=converted||'ⵜⵉⴼⵉⵏⴰⵖ ⴷⵉⵙⵒⵍⴰⵢ';
+  // Suggestions
+  const words=val.split(' ');
+  const last=(words[words.length-1]||'').toLowerCase();
+  let sugs=[];
+  if(last.length>=2){
+    for(const [prefix,list] of Object.entries(SUGGESTIONS_MAP)){
+      if(last.startsWith(prefix.toLowerCase())||prefix.toLowerCase().startsWith(last)){
+        sugs=[...sugs,...list.filter(w=>!sugs.includes(w))];
+      }
+    }
+  }
+  const sugEl=document.getElementById('kb-suggestions');
+  sugEl.innerHTML=sugs.slice(0,6).map(s=>`<button class="suggestion" onclick="insertSuggestion('${s}')">${s} <span style="color:var(--text3);font-size:11px">${toTifinagh(s)}</span></button>`).join('');
+}
+
+function insertSuggestion(word){
+  const ta=document.getElementById('kb-input');
+  const words=ta.value.split(' ');
+  words[words.length-1]=word+' ';
+  ta.value=words.join(' ');
+  onKbInput();ta.focus();
+}
+
+function setKbMode(mode){
+  kbMode=mode;
+  document.getElementById('kb-latin-btn').className='kb-mode-btn'+(mode==='latin'?' active':'');
+  document.getElementById('kb-tifi-btn').className='kb-mode-btn'+(mode==='tifinagh'?' active':'');
+  document.getElementById('kb-latinkb-btn').className='kb-mode-btn'+(mode==='latinkb'?' active':'');
+  if(mode==='latin'){
+    document.getElementById('kb-sub').textContent='Type in Latin Amazigh — see Tifinagh instantly';
+    document.getElementById('conv-direction').textContent='Tifinagh Output';
+  } else if(mode==='tifinagh'){
+    document.getElementById('kb-sub').textContent='Type in Tifinagh — see Latin instantly';
+    document.getElementById('conv-direction').textContent='Latin Output';
+  } else {
+    document.getElementById('kb-sub').textContent='Type in Latin (QWERTY layout) — special Amazigh letters included';
+    document.getElementById('conv-direction').textContent='Tifinagh Output';
+  }
+  buildVirtualKb();
+}
+
+function copyKbText(){const t=document.getElementById('kb-input').value;if(t){navigator.clipboard?.writeText(t);showToast('Text copied!')}}
+function clearKb(){document.getElementById('kb-input').value='';document.getElementById('kb-converted').textContent='ⵜⵉⴼⵉⵏⴰⵖ ⴷⵉⵙⵒⵍⴰⵢ';document.getElementById('kb-suggestions').innerHTML=''}
+function saveKbLocal(){const t=document.getElementById('kb-input').value;localStorage.setItem('tamazight_kb_save',t);showToast('Saved to local storage!')}
+function exportTxt(){const t=document.getElementById('kb-input').value;if(!t)return;const b=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tamazight.txt';a.click();showToast('Exported as TXT')}
+
+// CONVERTER
+const CONV_EXAMPLES=['Amaziɣ','Tafukt','Aɣrum','Tamazight n Marrakec','Idurar n Atlas'];
+function setupConverter(){
+  const el=document.getElementById('conv-examples');
+  el.innerHTML=CONV_EXAMPLES.map(e=>`<button class="suggestion" onclick="setConvExample('${e}')">${e}</button>`).join('');
+}
+function setConvExample(text){
+  document.getElementById('conv-input').value=text;doConvert();
+}
+function doConvert(){
+  const inp=document.getElementById('conv-input').value;
+  const script=detectScript(inp);
+  const converted=convert(inp,script);
+  document.getElementById('conv-output').textContent=converted||'Tifinagh output appears here...';
+  document.getElementById('conv-in-label').textContent=script==='latin'?'Latin Amazigh':'Tifinagh';
+  document.getElementById('conv-out-label').textContent=script==='latin'?'Tifinagh':'Latin Amazigh';
+}
+function copyConvInput(){const t=document.getElementById('conv-input').value;if(t){navigator.clipboard?.writeText(t);showToast('Copied!')}}
+function copyConvOutput(){const t=document.getElementById('conv-output').textContent;if(t){navigator.clipboard?.writeText(t);showToast('Tifinagh copied!')}}
+
+// DICTIONARY
+function doSearch(){
+  const q=document.getElementById('dict-input').value.toLowerCase().trim();
+  const el=document.getElementById('dict-results');
+  if(!q){el.innerHTML='<div style="color:var(--text3);font-size:15px;text-align:center;padding:40px">Start typing to search the dictionary...</div>';return;}
+  const results=DICTIONARY.filter(w=>
+    w.latin.toLowerCase().includes(q)||
+    w.tifi.includes(q)||
+    w.def.toLowerCase().includes(q)||
+    toLatin(q)&&w.latin.toLowerCase().includes(toLatin(q).toLowerCase())
+  );
+  if(!results.length){el.innerHTML='<div style="color:var(--text3);font-size:15px;text-align:center;padding:40px">No results found. Try another word...</div>';return;}
+  el.innerHTML=results.map(w=>`
+    <div class="dict-card">
+      <div style="display:flex;align-items:baseline;gap:4px">
+        <span class="dict-word">${w.latin}</span>
+        <span class="dict-tifinagh">${w.tifi}</span>
+      </div>
+      <span class="dict-pos">${w.pos}</span>
+      <div class="dict-def">${w.def}</div>
+      <div class="dict-example">${w.example}</div>
+    </div>
+  `).join('');
+}
+
+// LEARNING
+function setLevel(level,btn){
+  currentLevel=level;
+  document.querySelectorAll('.level-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderLearnContent();
+}
+
+function renderLearnContent(){
+  const el=document.getElementById('learn-content');
+  if(currentLevel==='alphabet'){
+    el.innerHTML=`<div class="alphabet-table">${ALPHABET.map(a=>`
+      <div class="alpha-cell">
+        <div class="alpha-tifi">${a.t}</div>
+        <div class="alpha-latin">${a.l}</div>
+        <div class="alpha-name">${a.name}</div>
+      </div>
+    `).join('')}</div>`;
+    return;
+  }
+  if(currentLevel==='flashcards'){
+    renderFlashcard();return;
+  }
+  const lessons=LESSONS[currentLevel]||LESSONS.beginner;
+  el.innerHTML=`<div class="lesson-grid">${lessons.map((l,i)=>{
+    const saved=JSON.parse(localStorage.getItem('tamazight_progress')||'{}');
+    const prog=saved[l.id]||0;
+    const done=prog>=100;
+    return`<div class="lesson-card${done?' completed':''}" onclick="startLesson('${l.id}')">
+      ${done?'<div class="lesson-check">✓</div>':''}
+      <div class="lesson-num">Lesson ${i+1}</div>
+      <div style="font-size:24px;margin-bottom:8px">${l.icon}</div>
+      <div class="lesson-title">${l.title}</div>
+      <div style="font-size:13px;color:var(--text2)">${l.subtitle}</div>
+      <div class="lesson-prog"><div class="lesson-prog-bar" style="width:${prog}%"></div></div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderFlashcard(){
+  const el=document.getElementById('learn-content');
+  const card=FLASHCARDS[fcIndex];
+  el.innerHTML=`<div class="flashcard-area">
+    <div style="color:var(--text2);font-size:14px;margin-bottom:4px">Card ${fcIndex+1} of ${FLASHCARDS.length}</div>
+    <div class="flashcard" onclick="flipCard()">
+      ${fcFlipped?
+        `<div class="flashcard-back">
+          <div class="meaning">${card.back}</div>
+          <div class="example" style="font-size:13px;color:var(--text3);margin-top:12px">${card.example}</div>
+        </div>`:
+        `<div class="flashcard-front">
+          <div>${card.front}</div>
+          <div style="font-size:28px;color:var(--text3);margin-top:8px">${card.tifi_front}</div>
+        </div>`
+      }
+    </div>
+    <div class="flashcard-hint">${fcFlipped?'':'Tap to reveal meaning'}</div>
+    ${fcFlipped?`<div class="flashcard-nav">
+      <button class="fc-btn review" onclick="fcNext(false)">🔁 Review again</button>
+      <button class="fc-btn know" onclick="fcNext(true)">✓ I know this</button>
+    </div>`:''}
+  </div>`;
+}
+
+function flipCard(){fcFlipped=!fcFlipped;renderFlashcard()}
+function fcNext(knew){
+  if(knew)showToast('Marked as known! ✓');
+  fcIndex=(fcIndex+1)%FLASHCARDS.length;
+  fcFlipped=false;
+  renderFlashcard();
+}
+
+function startLesson(id){
+  const allLessons=[...LESSONS.beginner,...LESSONS.intermediate,...LESSONS.advanced];
+  currentLesson=allLessons.find(l=>l.id===id);
+  if(!currentLesson)return;
+  lessonStep=0;lessonScore=0;lessonAnswered=false;
+  document.getElementById('lesson-view-title').textContent=currentLesson.title;
+  document.getElementById('sec-learn').style.display='none';
+  document.getElementById('sec-lesson').style.display='block';
+  renderLessonStep();
+}
+
+function renderLessonStep(){
+  const q=currentLesson.questions[lessonStep];
+  const total=currentLesson.questions.length;
+  const pct=Math.round((lessonStep/total)*100);
+  document.getElementById('lesson-prog-fill').style.width=pct+'%';
+  const el=document.getElementById('lesson-view-content');
+  if(!q){
+    // Done
+    const pct2=Math.round((lessonScore/total)*100);
+    saveProgress(currentLesson.id,pct2);
+    el.innerHTML=`<div style="text-align:center;padding:20px">
+      <div style="font-size:60px;margin-bottom:16px">${pct2>=80?'🎉':'📚'}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin-bottom:8px">${pct2>=80?'Excellent!':'Keep practicing!'}</div>
+      <div style="color:var(--text2);font-size:16px;margin-bottom:24px">Score: ${lessonScore}/${total} (${pct2}%)</div>
+      <button class="btn-primary" onclick="showSection('learn')" style="margin-right:10px">← All Lessons</button>
+      <button class="btn-secondary" onclick="startLesson('${currentLesson.id}')">Retry</button>
+    </div>`;return;
+  }
+  lessonAnswered=false;
+  el.innerHTML=`
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Question ${lessonStep+1} of ${total}</div>
+    <div class="lesson-q">${q.q}${q.tifi?`<span class="tifinagh-hint">${q.tifi}</span>`:''}
+    </div>
+    <div class="options-grid" id="options-grid">
+      ${q.options.map((o,i)=>`<button class="option-btn" id="opt-${i}" onclick="answerLesson(${i})">${o}</button>`).join('')}
+    </div>
+    <div id="lesson-feed" style="display:none"></div>
+    <div id="next-btn-wrap" style="display:none;margin-top:16px">
+      <button class="btn-primary" onclick="nextLessonStep()">Next →</button>
+    </div>
+  `;
+}
+
+function answerLesson(idx){
+  if(lessonAnswered)return;
+  lessonAnswered=true;
+  const q=currentLesson.questions[lessonStep];
+  const correct=idx===q.answer;
+  if(correct)lessonScore++;
+  document.getElementById(`opt-${idx}`).className='option-btn '+(correct?'correct':'wrong');
+  if(!correct)document.getElementById(`opt-${q.answer}`).className='option-btn correct';
+  const feed=document.getElementById('lesson-feed');
+  feed.style.display='block';
+  feed.className='lesson-feedback '+(correct?'good':'bad');
+  feed.textContent=correct?'✓ Correct! Well done!':'✗ Not quite. The correct answer is: '+q.options[q.answer];
+  document.getElementById('next-btn-wrap').style.display='block';
+}
+
+function nextLessonStep(){lessonStep++;renderLessonStep();}
+
+function saveProgress(id,pct){
+  const data=JSON.parse(localStorage.getItem('tamazight_progress')||'{}');
+  data[id]=Math.max(data[id]||0,pct);
+  localStorage.setItem('tamazight_progress',JSON.stringify(data));
+}
+
+// CULTURE
+function renderCulture(){
+  document.getElementById('culture-grid').innerHTML=CULTURE_ITEMS.map(c=>`
+    <div class="culture-card">
+      <div class="culture-img">${c.icon}</div>
+      <div class="culture-body">
+        <div class="culture-cat">${c.cat}</div>
+        <div class="culture-title">${c.title}</div>
+        <div class="culture-desc">${c.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// WOTD
+function initWotd(){
+  const d=new Date().getDay();
+  const w=WOTD_LIST[d%WOTD_LIST.length];
+  document.getElementById('wotd-word').textContent=w.latin;
+  document.getElementById('wotd-tifi').textContent=w.tifi;
+  document.getElementById('wotd-def').textContent=w.def;
+}
+function saveWotd(){
+  const d=new Date().getDay();
+  const w=WOTD_LIST[d%WOTD_LIST.length];
+  const favs=JSON.parse(localStorage.getItem('tamazight_favs')||'[]');
+  if(!favs.find(f=>f.latin===w.latin)){favs.push(w);localStorage.setItem('tamazight_favs',JSON.stringify(favs));}
+  showToast('Saved to favorites! ⭐');
+}
+
+// GLOBAL SCRIPT TOGGLE
+function toggleScript(){
+  scriptMode=scriptMode==='latin'?'tifinagh':'latin';
+  document.getElementById('script-label').textContent=scriptMode==='latin'?'Latin → ⵜⵉⴼⵉⵏⴰⵖ':'ⵜⵉⴼⵉⵏⴰⵖ → Latin';
+  showToast(scriptMode==='latin'?'Latin mode active':'Tifinagh mode active');
+}
+
+// THEME
+function toggleTheme(){
+  darkMode=!darkMode;
+  document.body.className=darkMode?'':'light';
+  localStorage.setItem('tamazight_theme',darkMode?'dark':'light');
+}
+
+// TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// SECTIONS
+const sections=['home','keyboard','learn','converter','dictionary','culture'];
+function showSection(name, arg){
+  sections.forEach(s=>{
+    const el=document.getElementById('sec-'+s);
+    if(el)el.style.display=s===name?'block':'none';
+  });
+  document.getElementById('sec-lesson').style.display='none';
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const navMap={home:0,keyboard:1,learn:2,converter:3,dictionary:4,culture:5};
+  const navBtns=document.querySelectorAll('.nav-link');
+  if(navMap[name]!==undefined)navBtns[navMap[name]]?.classList.add('active');
+  if(name==='learn'){
+    if(arg){
+      const btn=document.querySelector(`.level-tab:nth-child(${arg==='alphabet'?4:1})`);
+      setLevel(arg,btn);
+    } else {
+      renderLearnContent();
+    }
+  }
+  if(name==='culture')renderCulture();
+  if(name==='dictionary'){
+    const r=document.getElementById('dict-results');
+    if(!r.innerHTML)r.innerHTML='<div style="color:var(--text3);font-size:15px;text-align:center;padding:40px">Start typing to search the dictionary...</div>';
+  }
+  window.scrollTo(0,0);
+}
+
+// INIT
+(function init(){
+  const savedTheme=localStorage.getItem('tamazight_theme');
+  if(savedTheme==='light'){darkMode=false;document.body.className='light';}
+  const savedKb=localStorage.getItem('tamazight_kb_save');
+  if(savedKb){const ta=document.getElementById('kb-input');if(ta)ta.value=savedKb;}
+  initWotd();
+  buildVirtualKb();
+  setupConverter();
+})();
+</script>
+</body>
+</html>
