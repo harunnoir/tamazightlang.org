@@ -1,0 +1,140 @@
+/* ============================================================
+   SECTIONS — keyboard, converter, dictionary, learn, culture
+   ============================================================ */
+
+/* ── Shared section ── */
+.section { padding: 8px 0 40px; }
+
+/* ── Hero ── */
+.hero           { padding: 72px 0 48px; text-align: center; }
+.hero-badge     { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 6px 16px; font-size: 11px; color: var(--text2); margin-bottom: 28px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+.hero h1        { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 7vw, 88px); font-weight: 600; line-height: 1.02; letter-spacing: -1px; margin-bottom: 16px; }
+.hero h1 .t1    { color: var(--text); }
+.hero h1 .t2    { color: var(--text); font-style: italic; font-weight: 400; }
+.hero-sub       { font-size: 16px; color: var(--text2); margin-bottom: 12px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; font-weight: 300; letter-spacing: 0.2px; }
+.hero-tifinagh  { font-size: 26px; color: var(--text3); letter-spacing: 6px; margin-bottom: 36px; }
+.hero-ctas      { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Keyboard ── */
+.keyboard-area    { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.keyboard-toolbar { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.kb-mode-btn         { padding: 6px 14px; border-radius: 4px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text3); transition: all 0.15s; font-family: 'Jost', sans-serif; letter-spacing: 0.3px; }
+.kb-mode-btn.active  { background: var(--text); border-color: var(--text); color: #0c0c0c; font-weight: 600; }
+.kb-spacer { flex: 1; }
+.kb-action       { padding: 6px 14px; border-radius: 4px; font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text3); transition: all 0.15s; font-family: 'Jost', sans-serif; letter-spacing: 0.3px; }
+.kb-action:hover { color: var(--text); border-color: var(--border2); }
+
+.text-area-wrap  { position: relative; }
+.main-textarea   { width: 100%; min-height: 160px; background: transparent; border: none; padding: 20px 24px; font-size: 17px; color: var(--text); resize: none; outline: none; font-family: 'Jost', sans-serif; line-height: 1.7; font-weight: 300; }
+.converted-display { padding: 16px 24px; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); min-height: 60px; }
+.converted-label   { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text3); margin-bottom: 6px; font-weight: 500; }
+.converted-text    { font-size: 20px; color: var(--text2); letter-spacing: 2px; line-height: 1.5; }
+
+.suggestions  { display: flex; gap: 6px; padding: 10px 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.suggestion   { padding: 4px 12px; background: transparent; border: 1px solid var(--border); border-radius: 100px; font-size: 12px; cursor: pointer; color: var(--text3); transition: all 0.12s; font-family: 'Jost', sans-serif; letter-spacing: 0.2px; }
+.suggestion:hover { background: var(--bg3); color: var(--text); border-color: var(--border2); }
+
+.virtual-kb { padding: 16px; border-top: 1px solid var(--border); }
+.kb-row     { display: flex; gap: 5px; justify-content: center; margin-bottom: 5px; flex-wrap: wrap; }
+.kb-key         { min-width: 40px; height: 40px; background: var(--bg3); border: 1px solid var(--border); border-radius: 5px; cursor: pointer; font-size: 14px; color: var(--text); display: flex; align-items: center; justify-content: center; transition: all 0.1s; font-family: 'Jost', sans-serif; padding: 0 8px; }
+.kb-key:hover   { background: var(--bg4); border-color: var(--border2); }
+.kb-key:active  { background: var(--text); color: #0c0c0c; }
+.kb-key.space   { min-width: 180px; }
+.kb-key.back    { min-width: 56px; font-size: 11px; color: var(--text3); }
+
+/* ── Converter ── */
+.converter-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; }
+.conv-panel     { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.conv-header    { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.conv-label     { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+.conv-script    { font-size: 11px; background: var(--bg3); border: 1px solid var(--border); color: var(--text2); padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+.conv-textarea  { width: 100%; background: transparent; border: none; padding: 16px; font-size: 16px; color: var(--text); resize: none; outline: none; min-height: 140px; font-family: 'Jost', sans-serif; line-height: 1.6; font-weight: 300; }
+.conv-footer    { padding: 10px 14px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+.conv-arrow     { display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text3); padding-top: 60px; }
+.copy-btn       { padding: 5px 12px; font-size: 11px; background: transparent; border: 1px solid var(--border); color: var(--text3); border-radius: 4px; cursor: pointer; font-family: 'Jost', sans-serif; letter-spacing: 0.5px; transition: all 0.15s; }
+.copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ── Dictionary ── */
+.dict-search-wrap { position: relative; margin-bottom: 28px; }
+.dict-search      { width: 100%; padding: 16px 20px 16px 52px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 15px; color: var(--text); outline: none; font-family: 'Jost', sans-serif; transition: border-color 0.2s; font-weight: 300; }
+.dict-search:focus { border-color: var(--border2); }
+.dict-search-icon  { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text3); }
+.dict-results      { display: flex; flex-direction: column; gap: 8px; }
+
+.dict-card          { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 20px; transition: border-color 0.2s; }
+.dict-card:hover    { border-color: var(--border2); }
+.dict-card-top      { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.dict-word          { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--text); }
+.dict-tifinagh      { font-size: 20px; color: var(--text3); margin-left: 12px; }
+.dict-pos           { display: inline-block; background: rgba(255,255,255,0.05); color: var(--text3); font-size: 10px; padding: 3px 9px; border-radius: 4px; margin: 8px 0; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; }
+.dict-def           { font-size: 14px; color: var(--text2); line-height: 1.6; margin: 6px 0; font-weight: 300; }
+.dict-example       { font-size: 13px; color: var(--text3); font-style: italic; margin-top: 8px; padding: 10px 14px; background: rgba(255,255,255,0.02); border-radius: 4px; border-left: 2px solid var(--border2); }
+.dict-audio-btn     { background: transparent; border: 1px solid var(--border); color: var(--teal); padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; transition: all 0.15s; font-family: 'Jost', sans-serif; letter-spacing: 0.3px; white-space: nowrap; }
+.dict-audio-btn:hover   { border-color: var(--teal); background: rgba(143,168,154,0.08); }
+.dict-audio-btn.playing { background: rgba(143,168,154,0.15); }
+.dict-contribute-tip    { margin-top: 8px; font-size: 11px; color: var(--text3); }
+.dict-contribute-tip a  { color: var(--teal); text-decoration: none; }
+
+/* ── Learning ── */
+.level-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+.level-tab          { padding: 8px 18px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: transparent; color: var(--text3); transition: all 0.15s; font-family: 'Jost', sans-serif; letter-spacing: 0.5px; }
+.level-tab.active   { background: var(--text); border-color: var(--text); color: #0c0c0c; font-weight: 600; }
+
+.lesson-grid        { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.lesson-card        { background: var(--card); padding: 20px; cursor: pointer; transition: all 0.2s; position: relative; }
+.lesson-card:hover  { background: var(--bg3); }
+.lesson-card.completed { background: rgba(122,158,126,0.05); }
+.lesson-num         { font-size: 10px; color: var(--text3); margin-bottom: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+.lesson-title       { font-weight: 500; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.lesson-prog        { height: 2px; background: var(--border); border-radius: 1px; margin-top: 12px; overflow: hidden; }
+.lesson-prog-bar    { height: 100%; background: var(--text2); border-radius: 1px; transition: width 0.5s ease; }
+.lesson-check       { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+
+/* ── Lesson view ── */
+.lesson-view          { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 32px; }
+.lesson-progress-bar  { height: 2px; background: var(--border); border-radius: 1px; margin-bottom: 32px; overflow: hidden; }
+.lesson-progress-fill { height: 100%; background: var(--text2); border-radius: 1px; transition: width 0.3s; }
+.lesson-q             { font-size: 17px; font-weight: 400; margin-bottom: 24px; line-height: 1.6; }
+.lesson-q .tifinagh-hint { font-size: 24px; color: var(--text3); display: block; margin-top: 8px; }
+.options-grid         { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+.option-btn           { padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 5px; cursor: pointer; text-align: left; font-size: 14px; color: var(--text2); transition: all 0.15s; font-family: 'Jost', sans-serif; font-weight: 300; }
+.option-btn:hover     { border-color: var(--border2); color: var(--text); }
+.option-btn.correct   { border-color: var(--green); background: rgba(122,158,126,0.1); color: var(--green); }
+.option-btn.wrong     { border-color: #a06060; background: rgba(160,96,96,0.1); color: #c08080; }
+.lesson-feedback      { padding: 14px; border-radius: 5px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+.lesson-feedback.good { background: rgba(122,158,126,0.1); color: var(--green); border: 1px solid rgba(122,158,126,0.2); }
+.lesson-feedback.bad  { background: rgba(160,96,96,0.1); color: #c08080; border: 1px solid rgba(160,96,96,0.2); }
+
+/* ── Flashcard ── */
+.flashcard-area  { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.flashcard       { width: 100%; max-width: 480px; height: 260px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+.flashcard:hover { border-color: var(--text3); }
+.flashcard-front { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; text-align: center; padding: 20px; color: var(--text); }
+.flashcard-back  { text-align: center; padding: 20px; }
+.flashcard-back .meaning { font-size: 22px; font-weight: 500; margin-bottom: 8px; font-family: 'Cormorant Garamond', serif; }
+.flashcard-back .example { font-size: 13px; color: var(--text2); font-weight: 300; }
+.flashcard-hint  { font-size: 12px; color: var(--text3); text-align: center; letter-spacing: 0.5px; }
+.flashcard-nav   { display: flex; gap: 12px; }
+.fc-btn          { padding: 10px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 500; border: 1px solid var(--border2); font-family: 'Jost', sans-serif; transition: all 0.15s; letter-spacing: 0.3px; }
+.fc-btn.know         { background: rgba(122,158,126,0.1); color: var(--green); border-color: rgba(122,158,126,0.3); }
+.fc-btn.know:hover   { background: rgba(122,158,126,0.2); }
+.fc-btn.review       { background: rgba(160,96,96,0.1); color: #c08080; border-color: rgba(160,96,96,0.3); }
+.fc-btn.review:hover { background: rgba(160,96,96,0.2); }
+
+/* ── Alphabet table ── */
+.alphabet-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.alpha-cell       { background: var(--card); padding: 16px; text-align: center; transition: all 0.15s; cursor: default; }
+.alpha-cell:hover { background: var(--bg3); }
+.alpha-latin      { font-size: 20px; font-weight: 500; color: var(--text); }
+.alpha-tifi       { font-size: 26px; color: var(--text2); margin: 4px 0; }
+.alpha-name       { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── Culture ── */
+.culture-grid   { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.culture-card       { background: var(--card); overflow: hidden; cursor: pointer; transition: all 0.2s; }
+.culture-card:hover { background: var(--bg3); }
+.culture-img  { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 36px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); }
+.culture-body { padding: 16px; }
+.culture-cat  { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); font-weight: 500; margin-bottom: 4px; }
+.culture-title { font-weight: 500; font-family: 'Cormorant Garamond', serif; font-size: 17px; margin-bottom: 6px; }
+.culture-desc  { font-size: 12px; color: var(--text2); line-height: 1.5; font-weight: 300; }

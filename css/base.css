@@ -1,0 +1,88 @@
+/* ============================================================
+   BASE — Reset, CSS custom properties, root typography
+   ============================================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color palette — dark mode (default) */
+  --bg:      #0c0c0c;
+  --bg2:     #111111;
+  --bg3:     #181818;
+  --bg4:     #202020;
+  --border:  #262626;
+  --border2: #333333;
+  --text:    #f2f0eb;
+  --text2:   #9e9b94;
+  --text3:   #555250;
+  --accent:  #f2f0eb;
+  --accent2: #c8c4bc;
+  --accent3: #e8e4dc;
+  --amber:   #c8a96e;
+  --teal:    #8fa89a;
+  --green:   #7a9e7e;
+  --card:    #121212;
+  --card2:   #191919;
+
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Geometric background grid ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg,   transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+    repeating-linear-gradient(90deg,  transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Tifinagh watermark ── */
+body::after {
+  content: 'ⵣ';
+  position: fixed;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 500px;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── App wrapper ── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── Mobile breakpoint ── */
+@media (max-width: 600px) {
+  .converter-grid  { grid-template-columns: 1fr; }
+  .conv-arrow      { padding-top: 0; transform: rotate(90deg); }
+  .options-grid    { grid-template-columns: 1fr; }
+  .nav-links       { display: none; }
+  .app             { padding: 0 14px; }
+}

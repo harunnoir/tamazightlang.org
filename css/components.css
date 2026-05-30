@@ -1,0 +1,92 @@
+/* ============================================================
+   COMPONENTS — Nav, buttons, cards, toast, wotd, stats
+   ============================================================ */
+
+/* ── Nav ── */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.logo           { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.logo-symbol    { font-size: 28px; color: var(--text); line-height: 1; }
+.logo-text      { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; letter-spacing: 0.5px; }
+.logo-text span { color: var(--text2); font-weight: 400; }
+
+.nav-links   { display: flex; align-items: center; gap: 4px; }
+.nav-link    { padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--text2); transition: all 0.15s; border: none; background: none; font-family: 'Jost', sans-serif; letter-spacing: 0.3px; }
+.nav-link:hover   { background: var(--bg3); color: var(--text); }
+.nav-link.active  { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.script-toggle       { display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--border2); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.2s; letter-spacing: 0.5px; color: var(--text2); font-family: 'Jost', sans-serif; }
+.script-toggle:hover { border-color: var(--text2); color: var(--text); }
+.toggle-indicator    { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+
+.theme-btn       { width: 36px; height: 36px; border-radius: 6px; background: transparent; border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.15s; color: var(--text2); }
+.theme-btn:hover { border-color: var(--border2); background: var(--bg3); color: var(--text); }
+
+/* ── Buttons ── */
+.btn-primary         { background: var(--text); color: #0c0c0c; border: none; padding: 12px 28px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif; letter-spacing: 0.8px; text-transform: uppercase; }
+.btn-primary:hover   { background: var(--text2); transform: translateY(-1px); }
+.btn-secondary       { background: transparent; color: var(--text2); border: 1px solid var(--border2); padding: 12px 28px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif; letter-spacing: 0.5px; }
+.btn-secondary:hover { background: var(--bg3); border-color: var(--text3); color: var(--text); }
+
+/* ── Audio button ── */
+.audio-btn {
+  background: transparent;
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+  font-family: 'Jost', sans-serif;
+  letter-spacing: 0.5px;
+}
+.audio-btn:hover   { background: rgba(143,168,154,0.1); }
+.audio-btn.playing { background: rgba(143,168,154,0.15); border-color: var(--teal); }
+
+/* ── Word of the Day ── */
+.wotd          { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px 28px; margin: 32px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.wotd-label    { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text3); font-weight: 500; margin-bottom: 8px; }
+.wotd-word     { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); }
+.wotd-tifinagh { font-size: 22px; color: var(--text3); margin-top: 4px; }
+.wotd-def      { font-size: 14px; color: var(--text2); max-width: 400px; line-height: 1.6; font-weight: 300; }
+.wotd-actions  { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.wotd-save     { background: transparent; border: 1px solid var(--border); color: var(--text3); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all 0.15s; font-family: 'Jost', sans-serif; letter-spacing: 0.5px; }
+.wotd-save:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ── Stats row ── */
+.stats-row   { display: flex; gap: 1px; margin: 24px 0; flex-wrap: wrap; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.stat-card   { background: var(--card); border: none; border-radius: 0; padding: 20px 24px; flex: 1; min-width: 120px; }
+.stat-num    { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--text); }
+.stat-label  { font-size: 11px; color: var(--text3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 400; }
+
+/* ── Feature grid ── */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; margin: 40px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--border); }
+.feat-card    { background: var(--card); padding: 28px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+.feat-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%); pointer-events: none; }
+.feat-card:hover   { background: var(--bg3); }
+.feat-card.featured { background: var(--bg3); }
+.feat-icon  { font-size: 24px; margin-bottom: 14px; display: block; filter: grayscale(0.3); }
+.feat-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+.feat-desc  { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
+.feat-tag   { display: inline-block; background: rgba(255,255,255,0.06); color: var(--text3); font-size: 10px; padding: 3px 10px; border-radius: 100px; margin-top: 14px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; }
+
+/* ── Toast ── */
+.toast      { position: fixed; bottom: 24px; right: 24px; background: var(--text); border-radius: 4px; padding: 12px 20px; font-size: 13px; color: #0c0c0c; z-index: 999; transform: translateY(100px); transition: transform 0.3s; max-width: 300px; font-family: 'Jost', sans-serif; font-weight: 500; letter-spacing: 0.3px; }
+.toast.show { transform: translateY(0); }
+
+/* ── Section header & back btn ── */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.section-title  { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; letter-spacing: -0.3px; }
+.section-sub    { color: var(--text3); font-size: 13px; margin-top: 4px; letter-spacing: 0.3px; font-weight: 300; }
+.back-btn       { background: transparent; border: 1px solid var(--border); color: var(--text3); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 6px; font-family: 'Jost', sans-serif; letter-spacing: 0.3px; transition: all 0.15s; }
+.back-btn:hover { color: var(--text); border-color: var(--border2); }
