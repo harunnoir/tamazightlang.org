@@ -103,5 +103,5 @@ To add new mappings, edit `DIGRAPHS`, `SPECIALS`, or `LATIN_MAP` in `engine.js`.
 
 ## License
 
-Dictionary data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)  
-Code: MIT
+- Dictionary data is licensed under :contentReference[oaicite:1]{index=1}  
+- Source code is licensed under the GNU General Public License v3.0 (GPL-3.0)
